@@ -1,0 +1,30 @@
+table CotacaoDolar
+	lineageTag: 591e76f7-1920-4933-b241-28d0b64352b4
+
+	column 'USDBRL.bid'
+		dataType: double
+		lineageTag: c5ab1a1a-c66d-4b47-8b96-fa643fc26cb2
+		summarizeBy: sum
+		sourceColumn: USDBRL.bid
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition CotacaoDolar = m
+		mode: import
+		source =
+				let
+				    Fonte = Json.Document(Web.Contents("https://economia.awesomeapi.com.br/json/last/USD-BRL")),
+				    #"Convertido para Tabela" = Table.FromRecords({Fonte}),
+				    #"USDBRL Expandido" = Table.ExpandRecordColumn(#"Convertido para Tabela", "USDBRL", {"code", "codein", "name", "high", "low", "varBid", "pctChange", "bid", "ask", "timestamp", "create_date"}, {"USDBRL.code", "USDBRL.codein", "USDBRL.name", "USDBRL.high", "USDBRL.low", "USDBRL.varBid", "USDBRL.pctChange", "USDBRL.bid", "USDBRL.ask", "USDBRL.timestamp", "USDBRL.create_date"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"USDBRL Expandido",{{"USDBRL.code", type text}, {"USDBRL.codein", type text}, {"USDBRL.name", type text}, {"USDBRL.high", Int64.Type}, {"USDBRL.low", Int64.Type}, {"USDBRL.varBid", Int64.Type}, {"USDBRL.pctChange", Int64.Type}, {"USDBRL.bid", Int64.Type}, {"USDBRL.ask", Int64.Type}, {"USDBRL.timestamp", Int64.Type}, {"USDBRL.create_date", type datetime}}),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"Tipo Alterado",{"USDBRL.bid"}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Outras Colunas Removidas",{{"USDBRL.bid", type number}})
+				in
+				    #"Tipo Alterado1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Filtros Ocultos - Detalhamento",
+  "name": "d7e10a1d06007b874aeb",
+  "options": {
+    "targetVisualNames": [],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "ba2cec034073dbce7be5",
+    "sections": {
+      "ba2cec034073dbce7be5": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "08c0d54e46bffff1a344": {
+            "isHidden": false
+          },
+          "211f365e630579313409": {
+            "isHidden": true
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

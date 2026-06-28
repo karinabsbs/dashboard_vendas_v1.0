@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "f7e02bc9c02c7d03b446",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 11000,
+    "height": 720.695652173913,
+    "width": 1280,
+    "tabOrder": 12000
+  },
+  "visualGroup": {
+    "displayName": "Lateral Aberta - Página 1",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

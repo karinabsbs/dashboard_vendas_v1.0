@@ -1,0 +1,21 @@
+relationship fe1e6795-fd43-4d74-83c7-49fcfda5f6ab
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dCalendario.Data
+	toColumn: LocalDateTable_34765d99-ed9b-4d08-9237-855143e13437.Date
+
+relationship AutoDetected_b152b928-fdc8-4933-90e5-0e5422c6fc9a
+	fromColumn: Fato_Vendas.NomeProduto
+	toColumn: Dim_Produto.NomeProduto
+
+relationship 3a37a453-74bb-33f8-a9ec-02c8bc7af8dc
+	fromColumn: Fato_Vendas.NomeCliente
+	toColumn: Dim_Clientes.NomeCliente
+
+relationship 3ed64379-7c55-42ca-a5ea-a9d7bdc98668
+	fromColumn: Fato_Vendas.CanalVenda
+	toColumn: Dim_Canal.CanalVenda
+
+relationship 6d7dcb03-6c5c-b2f3-cf07-14fed8a3ea6b
+	fromColumn: Fato_Vendas.Data
+	toColumn: dCalendario.Data
+

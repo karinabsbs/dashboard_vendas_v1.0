@@ -1,0 +1,30 @@
+table Dim_Canal
+	lineageTag: 00ad73df-4b3b-434a-8028-29142813f34d
+
+	column CanalVenda
+		dataType: string
+		lineageTag: f198efcf-fe4d-4f41-bb32-88427f2c972c
+		summarizeBy: none
+		sourceColumn: CanalVenda
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Canal = m
+		mode: import
+		queryGroup: Dimensões
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\karin\Downloads\vendas.csv"),[Delimiter=",", Columns=16, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"CanalVenda", type text}, {"CategoriaProduto", type text}, {"CidadeCliente", type text}, {"Ano", Int64.Type}, {"Trimestre", type text}, {"Mês", type text}, {"Dia", Int64.Type}, {"EstadoCliente", type text}, {"Soma de IdCliente", Int64.Type}, {"Soma de IdProduto", Int64.Type}, {"NomeCliente", type text}, {"NomeProduto", type text}, {"Soma de Quantidade", Int64.Type}, {"SegmentoCliente", type text}, {"SubcategoriaProduto", type text}, {"Soma de ValorUnitario", Int64.Type}}),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"Tipo Alterado",{"CanalVenda"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Outras Colunas Removidas")
+				in
+				    #"Duplicatas Removidas"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

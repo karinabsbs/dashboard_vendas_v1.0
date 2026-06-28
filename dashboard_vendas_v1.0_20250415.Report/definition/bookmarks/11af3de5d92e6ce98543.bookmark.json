@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Filtros Exibidos - Painel Operacional",
+  "name": "11af3de5d92e6ce98543",
+  "options": {
+    "targetVisualNames": [],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "55cc4fb373756440148f",
+    "sections": {
+      "55cc4fb373756440148f": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "d262d14978930a2bcc9b": {
+            "isHidden": false
+          },
+          "a5017b5ba47903bc078c": {
+            "isHidden": false,
+            "children": {
+              "d69bcb50a0de69740b31": {
+                "isHidden": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

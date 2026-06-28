@@ -1,0 +1,113 @@
+table Fato_Vendas
+	lineageTag: ffad3fc3-36b4-43cb-a292-3fe0753a82c8
+
+	column Dia
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f44cb45-afb1-40e1-adc8-b039bfe65ef6
+		summarizeBy: sum
+		sourceColumn: Dia
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês
+		dataType: string
+		lineageTag: 116c3eba-f89d-443c-b546-37dc6364de06
+		summarizeBy: none
+		sourceColumn: Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column CanalVenda
+		dataType: string
+		lineageTag: 1eca70d5-97b5-4265-a5a3-4b402de935d0
+		summarizeBy: none
+		sourceColumn: CanalVenda
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 877c6dae-c8d2-4dea-ad26-c28409490537
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Soma de Quantidade'
+		dataType: int64
+		formatString: 0
+		lineageTag: 756d87a6-9407-42a0-bdf1-888c877195d6
+		summarizeBy: sum
+		sourceColumn: Soma de Quantidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Soma de ValorUnitario'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8835c983-514e-4061-9496-16604bdb63a1
+		summarizeBy: sum
+		sourceColumn: Soma de ValorUnitario
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data =
+			
+			DATE(
+			    [Ano],
+			    SWITCH([Mês],
+			        "janeiro", 1,
+			        "fevereiro", 2,
+			        "março", 3,
+			        "abril", 4,
+			        "maio", 5,
+			        "junho", 6,
+			        "julho", 7,
+			        "agosto", 8,
+			        "setembro", 9,
+			        "outubro", 10,
+			        "novembro", 11,
+			        "dezembro", 12
+			    ),
+			    [Dia]
+			)
+		formatString: General Date
+		lineageTag: e46546cb-ad4e-4663-9b71-9ebd7f7402ad
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomeProduto
+		dataType: string
+		lineageTag: aa29f0c3-2dd2-4ed9-a973-45791592bbde
+		summarizeBy: none
+		sourceColumn: NomeProduto
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomeCliente
+		dataType: string
+		lineageTag: c15e479c-50e3-486f-a121-3e5fc9779c0f
+		summarizeBy: none
+		sourceColumn: NomeCliente
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fato_Vendas = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\karin\Downloads\vendas.csv"),[Delimiter=",", Columns=16, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"CanalVenda", type text}, {"CategoriaProduto", type text}, {"CidadeCliente", type text}, {"Ano", Int64.Type}, {"Trimestre", type text}, {"Mês", type text}, {"Dia", Int64.Type}, {"EstadoCliente", type text}, {"Soma de IdCliente", Int64.Type}, {"Soma de IdProduto", Int64.Type}, {"NomeCliente", type text}, {"NomeProduto", type text}, {"Soma de Quantidade", Int64.Type}, {"SegmentoCliente", type text}, {"SubcategoriaProduto", type text}, {"Soma de ValorUnitario", Int64.Type}}),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"Tipo Alterado",{"Dia", "Soma de ValorUnitario", "Soma de Quantidade", "NomeProduto", "NomeCliente", "Ano", "Mês", "CanalVenda"})
+				in
+				    #"Outras Colunas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

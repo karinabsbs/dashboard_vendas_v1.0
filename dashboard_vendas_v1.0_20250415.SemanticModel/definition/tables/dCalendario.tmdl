@@ -1,0 +1,78 @@
+table dCalendario
+	lineageTag: 472c4584-815b-49d4-a134-6b579ca81236
+
+	column Data
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 8f849139-022f-417e-8d5e-ca03adc8d57f
+		summarizeBy: none
+		sourceColumn: Data
+
+		variation Variation
+			isDefault
+			relationship: fe1e6795-fd43-4d74-83c7-49fcfda5f6ab
+			defaultHierarchy: LocalDateTable_34765d99-ed9b-4d08-9237-855143e13437.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b8053fa-080b-401b-a40b-8a87d502a690
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês
+		dataType: int64
+		formatString: 0
+		lineageTag: 77cb253e-0b9b-4617-9556-5f0798bf2517
+		summarizeBy: sum
+		sourceColumn: Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia
+		dataType: int64
+		formatString: 0
+		lineageTag: 85e4c712-9588-4d6b-8695-277c86d2c61d
+		summarizeBy: sum
+		sourceColumn: Dia
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome do Mês'
+		dataType: string
+		lineageTag: 97a66adc-a119-41b1-8546-ddae93bfa81c
+		summarizeBy: none
+		sourceColumn: Nome do Mês
+		sortByColumn: Mês
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dCalendario = m
+		mode: import
+		source =
+				let
+				    DataInicial = #date(2024, 1, 1),
+				    DataFinal = #date(2025, 12, 31),
+				    QuantidadeDias = Duration.Days(DataFinal - DataInicial) + 1,
+				    ListaDatas = List.Dates(DataInicial, QuantidadeDias, #duration(1,0,0,0)),
+				    TabelaDatas = Table.FromList(ListaDatas, Splitter.SplitByNothing(), {"Data"}),
+				    TabelaExpandida = Table.TransformColumns(TabelaDatas, {{"Data", each Date.From(_), type date}}),
+				    Ano = Table.AddColumn(TabelaExpandida, "Ano", each Date.Year([Data]), Int64.Type),
+				    Mes = Table.AddColumn(Ano, "Mês", each Date.Month([Data]), Int64.Type),
+				    Dia = Table.AddColumn(Mes, "Dia", each Date.Day([Data]), Int64.Type),
+				    NomeMes = Table.AddColumn(Dia, "Nome do Mês", each Text.Proper(Date.ToText([Data], "MMMM", "pt-BR")), type text)
+				in
+				    NomeMes
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

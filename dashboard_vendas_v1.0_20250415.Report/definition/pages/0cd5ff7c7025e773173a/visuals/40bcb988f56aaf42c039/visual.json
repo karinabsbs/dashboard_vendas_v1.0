@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "40bcb988f56aaf42c039",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "height": 720.24505825369806,
+    "width": 1280.0000000000002,
+    "tabOrder": 0
+  },
+  "visualGroup": {
+    "displayName": "Lateral Aberta",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "f7e02bc9c02c7d03b446"
+}

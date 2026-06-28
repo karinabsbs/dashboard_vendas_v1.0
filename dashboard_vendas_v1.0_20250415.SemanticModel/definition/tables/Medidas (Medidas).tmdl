@@ -1,0 +1,331 @@
+table 'Medidas (Medidas)'
+	lineageTag: 921d19e8-5823-4dc0-b4de-2859c7c08aff
+
+	measure 'KPI Cards HTML' =
+			
+			VAR FatTotal = [Faturamento Total]
+			VAR QtdVendida = [Quantidade Vendida]
+			VAR TicketMedio = [Ticket Médio]
+			VAR FatAtual = [Faturamento Mês Atual]
+			VAR FatAnterior = [Faturamento Mês Anterior]
+			VAR Crescimento = [Crescimento % MoM]
+			VAR FatUSD = [Faturamento em USD]
+			VAR CorValor = IF(Crescimento >= 0, "#9FE1CB", "#F09595")
+			VAR Seta = IF(Crescimento >= 0, "▲", "▼")
+			VAR CorBadge = IF(Crescimento >= 0, "background:#0F6E56;color:#9FE1CB", "background:#791F1F;color:#F7C1C1")
+			VAR TextoBadge = IF(Crescimento >= 0, "alta vs mês anterior", "queda vs mês anterior")
+			
+			RETURN
+			"<div style='display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:6px 0;font-family:Segoe UI,sans-serif'>
+			
+			<div style='background:#0C447C;border-radius:16px;padding:10px 14px'>
+			<div style='font-size:10px;color:#85B7EB;text-transform:uppercase;letter-spacing:.07em;font-weight:500;margin-bottom:4px'>Faturamento Total</div>
+			<div style='font-size:18px;font-weight:500;color:#fff'>" & FORMAT(FatTotal,"R$ #,##0") & "</div>
+			<div style='border-top:.5px solid #ffffff22;margin-top:6px;padding-top:6px;display:flex;justify-content:space-between'>
+			<span style='font-size:10px;color:#85B7EB'>Mês atual</span>
+			<span style='font-size:11px;color:#fff;font-weight:500'>" & FORMAT(FatAtual,"R$ #,##0") & "</span>
+			</div>
+			<div style='border-top:.5px solid #ffffff22;margin-top:4px;padding-top:4px;display:flex;justify-content:space-between'>
+			<span style='font-size:10px;color:#85B7EB'>Mês anterior</span>
+			<span style='font-size:11px;color:#fff;font-weight:500'>" & FORMAT(FatAnterior,"R$ #,##0") & "</span>
+			</div>
+			</div>
+			
+			<div style='background:#185FA5;border-radius:16px;padding:10px 14px'>
+			<div style='font-size:10px;color:#85B7EB;text-transform:uppercase;letter-spacing:.07em;font-weight:500;margin-bottom:4px'>Crescimento MoM</div>
+			<div style='font-size:18px;font-weight:500;color:" & CorValor & "'>" & Seta & " " & FORMAT(Crescimento,"0.0%") & "</div>
+			<div style='display:inline-block;font-size:10px;padding:2px 8px;border-radius:20px;font-weight:500;margin-top:4px;" & CorBadge & "'>" & TextoBadge & "</div>
+			</div>
+			
+			<div style='background:#0C447C;border-radius:16px;padding:10px 14px'>
+			<div style='font-size:10px;color:#85B7EB;text-transform:uppercase;letter-spacing:.07em;font-weight:500;margin-bottom:4px'>Ticket Médio</div>
+			<div style='font-size:18px;font-weight:500;color:#fff'>" & FORMAT(TicketMedio,"R$ #,##0.00") & "</div>
+			<div style='font-size:11px;color:#B5D4F4;margin-top:4px'>por unidade vendida</div>
+			</div>
+			
+			<div style='background:#185FA5;border-radius:16px;padding:10px 14px'>
+			<div style='font-size:10px;color:#85B7EB;text-transform:uppercase;letter-spacing:.07em;font-weight:500;margin-bottom:4px'>Quantidade Vendida</div>
+			<div style='font-size:18px;font-weight:500;color:#fff'>" & FORMAT(QtdVendida,"#,##0") & " un</div>
+			<div style='font-size:11px;color:#B5D4F4;margin-top:4px'>total de itens no período</div>
+			</div>
+			
+			<div style='background:#0C447C;border-radius:16px;padding:10px 14px'>
+			<div style='font-size:10px;color:#85B7EB;text-transform:uppercase;letter-spacing:.07em;font-weight:500;margin-bottom:4px'>Faturamento USD</div>
+			<div style='font-size:18px;font-weight:500;color:#9FE1CB'>" & FatUSD & "</div>
+			<div style='font-size:11px;color:#B5D4F4;margin-top:4px'>cotação do dia</div>
+			</div>
+			
+			</div>"
+		lineageTag: 96f3da26-f5b9-4f07-8587-c8b5772fa0f2
+
+	measure 'Faturamento Total' =
+			
+			SUMX(
+			    Fato_Vendas,
+			    Fato_Vendas[Soma de Quantidade] * Fato_Vendas[Soma de ValorUnitario]
+			)
+		formatString: 0
+		lineageTag: 2aca52d7-89cc-49d1-aeb1-efc428549923
+
+	measure 'Quantidade Vendida' =
+			
+			SUM(Fato_Vendas[Soma de Quantidade])
+		formatString: 0
+		lineageTag: 407f0dbc-fe51-459a-a4c4-7abdcb701bd2
+
+	measure 'Ticket Médio' =
+			
+			DIVIDE(
+			    [Faturamento Total],
+			    [Quantidade Vendida],
+			    0
+			)
+		lineageTag: fb305ec2-54d3-4f80-ac84-f183c21bd0e8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Faturamento Mês Atual' =
+			
+			VAR UltimoMes = MONTH(MAX(Fato_Vendas[Data]))
+			VAR UltimoAno = YEAR(MAX(Fato_Vendas[Data]))
+			RETURN
+			CALCULATE(
+			    [Faturamento Total],
+			    FILTER(
+			        ALL(Fato_Vendas),
+			        MONTH(Fato_Vendas[Data]) = UltimoMes &&
+			        YEAR(Fato_Vendas[Data]) = UltimoAno
+			    )
+			)
+		formatString: 0
+		lineageTag: 84aa9390-3005-40c9-b856-bc4bc2812983
+
+	measure 'Faturamento Mês Anterior' =
+			
+			VAR UltimoMes = MONTH(MAX(Fato_Vendas[Data]))
+			VAR UltimoAno = YEAR(MAX(Fato_Vendas[Data]))
+			VAR MesAnterior = IF(UltimoMes = 1, 12, UltimoMes - 1)
+			VAR AnoAnterior = IF(UltimoMes = 1, UltimoAno - 1, UltimoAno)
+			RETURN
+			CALCULATE(
+			    [Faturamento Total],
+			    FILTER(
+			        ALL(Fato_Vendas),
+			        MONTH(Fato_Vendas[Data]) = MesAnterior &&
+			        YEAR(Fato_Vendas[Data]) = AnoAnterior
+			    )
+			)
+		formatString: 0
+		lineageTag: 74d0bba8-9434-420d-8da1-ef16a0739026
+
+	measure 'Crescimento % MoM' =
+			
+			DIVIDE(
+			    [Faturamento Mês Atual] - [Faturamento Mês Anterior],
+			    [Faturamento Mês Anterior],
+			    0
+			)
+		lineageTag: 66dfc8b2-9ec8-4201-a97a-cb62d3578690
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Ranking Produtos' =
+			
+			RANKX(
+			    ALL(Dim_Produto[NomeProduto]),
+			    [Faturamento Total],
+			    ,
+			    DESC,
+			    DENSE
+			)
+		formatString: 0
+		lineageTag: 5b13f629-03a0-48fc-9766-d20b0fbd8b3c
+
+	measure 'KPI Faturamento Total' =
+			
+			VAR Valor = [Faturamento Total]
+			RETURN
+			"<div style='background:#0C447C;border-radius:12px;padding:16px 18px;font-family:Segoe UI,sans-serif'>
+			<div style='font-size:11px;color:#85B7EB;text-transform:uppercase;letter-spacing:.06em;font-weight:500'>Faturamento Total</div>
+			<div style='font-size:22px;color:#fff;font-weight:500;margin-top:6px'>" & FORMAT(Valor,"R$ #,##0") & "</div>
+			<div style='font-size:12px;color:#B5D4F4;margin-top:4px'>Receita acumulada no período</div>
+			</div>"
+		lineageTag: 2c40ae65-13f0-4552-8e2f-294271932236
+
+	measure 'KPI Quantidade Vendida' =
+			
+			VAR Valor = [Quantidade Vendida]
+			RETURN
+			"<div style='background:#185FA5;border-radius:12px;padding:16px 18px;font-family:Segoe UI,sans-serif'>
+			<div style='font-size:11px;color:#85B7EB;text-transform:uppercase;letter-spacing:.06em;font-weight:500'>Quantidade Vendida</div>
+			<div style='font-size:22px;color:#fff;font-weight:500;margin-top:6px'>" & FORMAT(Valor,"#,##0") & " un</div>
+			<div style='font-size:12px;color:#B5D4F4;margin-top:4px'>Total de itens vendidos</div>
+			</div>"
+		lineageTag: 72341d24-7c47-40e2-9f34-2d81784a8f57
+
+	measure 'KPI Ticket Médio' =
+			
+			VAR Valor = [Ticket Médio]
+			RETURN
+			"<div style='background:#0C447C;border-radius:12px;padding:16px 18px;font-family:Segoe UI,sans-serif'>
+			<div style='font-size:11px;color:#85B7EB;text-transform:uppercase;letter-spacing:.06em;font-weight:500'>Ticket Médio</div>
+			<div style='font-size:22px;color:#fff;font-weight:500;margin-top:6px'>" & FORMAT(Valor,"R$ #,##0.00") & "</div>
+			<div style='font-size:12px;color:#B5D4F4;margin-top:4px'>Receita por unidade vendida</div>
+			</div>"
+		lineageTag: 5c5c7b3a-2d70-4003-8f6f-298bb457ac46
+
+	measure 'KPI Faturamento Mês Atual' =
+			
+			VAR Valor = [Faturamento Mês Atual]
+			RETURN
+			"<div style='background:#185FA5;border-radius:12px;padding:16px 18px;font-family:Segoe UI,sans-serif'>
+			<div style='font-size:11px;color:#85B7EB;text-transform:uppercase;letter-spacing:.06em;font-weight:500'>Faturamento Mês Atual</div>
+			<div style='font-size:22px;color:#fff;font-weight:500;margin-top:6px'>" & FORMAT(Valor,"R$ #,##0") & "</div>
+			<div style='font-size:12px;color:#B5D4F4;margin-top:4px'>Acumulado mês corrente</div>
+			</div>"
+		lineageTag: 35593774-d4b9-4d35-b5cd-c58e9ffa4f95
+
+	measure 'KPI Faturamento Mês Anterior' =
+			
+			VAR Valor = [Faturamento Mês Anterior]
+			RETURN
+			"<div style='background:#0C447C;border-radius:12px;padding:16px 18px;font-family:Segoe UI,sans-serif'>
+			<div style='font-size:11px;color:#85B7EB;text-transform:uppercase;letter-spacing:.06em;font-weight:500'>Faturamento Mês Anterior</div>
+			<div style='font-size:22px;color:#fff;font-weight:500;margin-top:6px'>" & FORMAT(Valor,"R$ #,##0") & "</div>
+			<div style='font-size:12px;color:#B5D4F4;margin-top:4px'>Total do mês anterior</div>
+			</div>"
+		lineageTag: c33b24c9-3538-4700-853f-7166e7112146
+
+	measure 'KPI Crescimento MoM' =
+			
+			VAR Valor = [Crescimento % MoM]
+			VAR Cor = IF(Valor >= 0, "#1D9E75", "#E24B4A")
+			VAR Seta = IF(Valor >= 0, "▲", "▼")
+			RETURN
+			"<div style='background:#185FA5;border-radius:12px;padding:16px 18px;font-family:Segoe UI,sans-serif'>
+			<div style='font-size:11px;color:#85B7EB;text-transform:uppercase;letter-spacing:.06em;font-weight:500'>Crescimento % MoM</div>
+			<div style='font-size:22px;color:#fff;font-weight:500;margin-top:6px'>" & Seta & " " & FORMAT(Valor,"0.0%") & "</div>
+			<div style='font-size:12px;margin-top:4px'><span style='background:" & Cor & ";color:#fff;padding:2px 8px;border-radius:20px;font-size:11px'>vs mês anterior</span></div>
+			</div>"
+		lineageTag: 7a0b4eb6-3cf6-43d3-81db-36f655421fa3
+
+	measure 'Narrativa Vendas' =
+			
+			VAR FatTotal = [Faturamento Total]
+			VAR FatAtual = [Faturamento Mês Atual]
+			VAR FatAnterior = [Faturamento Mês Anterior]
+			VAR Crescimento = [Crescimento % MoM]
+			VAR QtdVendida = [Quantidade Vendida]
+			VAR TicketMedio = [Ticket Médio]
+			
+			VAR MelhorProduto =
+			    CALCULATE(
+			        MAX(Dim_Produto[NomeProduto]),
+			        TOPN(1,
+			            ADDCOLUMNS(
+			                VALUES(Dim_Produto[NomeProduto]),
+			                "Fat", [Faturamento Total]
+			            ),
+			            [Fat], DESC
+			        )
+			    )
+			
+			VAR MelhorCategoria =
+			    CALCULATE(
+			        MAX(Dim_Produto[CategoriaProduto]),
+			        TOPN(1,
+			            ADDCOLUMNS(
+			                VALUES(Dim_Produto[CategoriaProduto]),
+			                "Fat", [Faturamento Total]
+			            ),
+			            [Fat], DESC
+			        )
+			    )
+			
+			VAR MelhorCanal =
+			    CALCULATE(
+			        MAX(Dim_Canal[CanalVenda]),
+			        TOPN(1,
+			            ADDCOLUMNS(
+			                VALUES(Dim_Canal[CanalVenda]),
+			                "Fat", [Faturamento Total]
+			            ),
+			            [Fat], DESC
+			        )
+			    )
+			
+			VAR TextoCrescimento =
+			    IF(
+			        Crescimento > 0,
+			        "crescimento de " & FORMAT(Crescimento, "0.0%") & " em relação ao mês anterior",
+			        "queda de " & FORMAT(ABS(Crescimento), "0.0%") & " em relação ao mês anterior"
+			    )
+			
+			RETURN
+			"No período analisado, o faturamento total atingiu " &
+			FORMAT(FatTotal, "R$ #,##0") &
+			", com " & TextoCrescimento & ". " &
+			"Foram vendidas " & FORMAT(QtdVendida, "#,##0") &
+			" unidades, gerando um ticket médio de " &
+			FORMAT(TicketMedio, "R$ #,##0.00") & ". " &
+			"A categoria com melhor desempenho foi " & MelhorCategoria &
+			", com destaque para o " & MelhorProduto &
+			" como produto líder de faturamento. " &
+			"O canal " & MelhorCanal & " concentrou o maior volume de vendas no período."
+		lineageTag: 2aeff18d-61d4-4cb7-8c87-dc3fdd4c15e2
+
+	measure 'Tooltip HTML' =
+			
+			VAR Produto =
+			    SELECTEDVALUE(Dim_Produto[NomeProduto], "Geral")
+			VAR Categoria =
+			    SELECTEDVALUE(Dim_Produto[CategoriaProduto], "-")
+			VAR FatProduto = [Faturamento Total]
+			VAR QtdProduto = [Quantidade Vendida]
+			VAR Ticket = [Ticket Médio]
+			
+			RETURN
+			"<div style='font-family:Segoe UI,sans-serif;background:#0C447C;border-radius:14px;padding:14px 16px;min-width:200px'>" &
+			"<div style='font-size:11px;color:#85B7EB;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px'>Produto</div>" &
+			"<div style='font-size:15px;color:#fff;font-weight:500;margin-bottom:10px'>" & Produto & "</div>" &
+			"<div style='background:#ffffff15;border-radius:8px;padding:8px 10px;margin-bottom:6px;display:flex;justify-content:space-between'><span style='font-size:10px;color:#85B7EB'>Categoria</span><span style='font-size:11px;color:#fff;font-weight:500'>" & Categoria & "</span></div>" &
+			"<div style='background:#ffffff15;border-radius:8px;padding:8px 10px;margin-bottom:6px;display:flex;justify-content:space-between'><span style='font-size:10px;color:#85B7EB'>Faturamento</span><span style='font-size:11px;color:#fff;font-weight:500'>" & FORMAT(FatProduto,"R$ #,##0") & "</span></div>" &
+			"<div style='background:#ffffff15;border-radius:8px;padding:8px 10px;margin-bottom:6px;display:flex;justify-content:space-between'><span style='font-size:10px;color:#85B7EB'>Qtd Vendida</span><span style='font-size:11px;color:#fff;font-weight:500'>" & FORMAT(QtdProduto,"#,##0") & " un</span></div>" &
+			"<div style='background:#185FA5;border-radius:8px;padding:8px 10px;display:flex;justify-content:space-between'><span style='font-size:10px;color:#85B7EB'>Ticket Médio</span><span style='font-size:11px;color:#fff;font-weight:500'>" & FORMAT(Ticket,"R$ #,##0.00") & "</span></div>" &
+			"</div>"
+		lineageTag: 51cfc93a-07c4-455d-8efe-dcd8a10477be
+
+	measure 'Cotação USD' =
+			
+			DIVIDE(
+			    SELECTEDVALUE(CotacaoDolar[USDBRL.bid]),
+			    10000,
+			    0
+			)
+		lineageTag: 878f3804-3888-425c-b70f-047d21144480
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Faturamento em USD' =
+			
+			FORMAT(
+			    DIVIDE([Faturamento Total], [Cotação USD], 0),
+			    "$ #,##0.00"
+			)
+		lineageTag: 70e71ac2-a72e-402b-ae14-1861dd5b6247
+
+	column Value
+		formatString: 0
+		lineageTag: e39cafff-45ab-4eaf-941e-19f99ffa0fad
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Medidas (Medidas)' = calculated
+		mode: import
+		source = Row("Value", BLANK())
+
+	annotation PBI_Id = 45d18d303b71442b99b39d4aff33ed07
+

@@ -1,0 +1,540 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Filtros Exibidos - Painel Geral",
+  "name": "962e817d73dde0102d58",
+  "options": {
+    "targetVisualNames": [],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "0cd5ff7c7025e773173a",
+    "sections": {
+      "0cd5ff7c7025e773173a": {
+        "visualContainers": {
+          "a0713f11fa484b1d9e33": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "a056ea5184601dcaeafd": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "538039957231e9360a9f",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Indicadores 8 2 - Medidas Disciplinares (COM Desligados)"
+                        }
+                      },
+                      "Property": "Total Inserções Manuais"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "485bcd42b2c69783b58d",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QL People Analytics"
+                        }
+                      },
+                      "Property": "GESTOR_IMEDIATO_NOME"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "3d06515352ea88b6306c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Indicadores 8 2 - Medidas Disciplinares (COM Desligados)"
+                        }
+                      },
+                      "Property": "Qtd. Colaboradores Únicos"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "306b269d6fd20ced03bf",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Indicadores 8 2 - Medidas Disciplinares (COM Desligados)"
+                        }
+                      },
+                      "Property": "Qtd. Dias Únicos"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "clusteredBarChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Indicadores 8 2 - Medidas Disciplinares (COM Desligados)"
+                        }
+                      },
+                      "Property": "Total Inserções Manuais"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QL People Analytics"
+                        }
+                      },
+                      "Property": "GESTOR_IMEDIATO_NOME"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "0acd022d1a2e43399b49": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "330d89f710e9b0170af2",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QL People Analytics"
+                        }
+                      },
+                      "Property": "DESCR_DIRETORIA"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "3b8a66719e4c1d587757",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Indicadores 8 2 - Medidas Disciplinares (COM Desligados)"
+                        }
+                      },
+                      "Property": "Total Inserções Manuais"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "906c5e126e35ee432f7e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Indicadores 8 2 - Medidas Disciplinares (COM Desligados)"
+                        }
+                      },
+                      "Property": "Qtd. Colaboradores Únicos"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "46b0f1acdbf7051e85f2",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Indicadores 8 2 - Medidas Disciplinares (COM Desligados)"
+                        }
+                      },
+                      "Property": "Qtd. Dias Únicos"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "clusteredBarChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Indicadores 8 2 - Medidas Disciplinares (COM Desligados)"
+                        }
+                      },
+                      "Property": "Total Inserções Manuais"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QL People Analytics"
+                        }
+                      },
+                      "Property": "DESCR_DIRETORIA"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "c1fbf70b33075d2cf91d": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "a6f9e4d42c855521a1bb": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "6ca6235a1d22f0f125de": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "62465ba2b9ed329e8ff0": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "d58d5811e0b77fd6c10c": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "bbe5c89425bf407ddac4": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "9d6d985af06116e6fac8": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "39b4f480072b8c850caf",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QL People Analytics"
+                        }
+                      },
+                      "Property": "AGRUPAMENTO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "bdcb75c2f90c1e7b084f",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QL People Analytics"
+                        }
+                      },
+                      "Property": "NIVELAMENTO"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QL People Analytics"
+                        }
+                      },
+                      "Property": "AGRUPAMENTO"
+                    }
+                  }
+                ]
+              },
+              "expansionStates": [
+                {
+                  "roles": [
+                    "Values"
+                  ],
+                  "levels": [
+                    {
+                      "queryRefs": [
+                        "QL People Analytics.AGRUPAMENTO"
+                      ],
+                      "isCollapsed": true,
+                      "identityKeys": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "QL People Analytics"
+                              }
+                            },
+                            "Property": "AGRUPAMENTO"
+                          }
+                        }
+                      ],
+                      "isPinned": true
+                    },
+                    {
+                      "queryRefs": [
+                        "QL People Analytics.NIVELAMENTO"
+                      ],
+                      "isCollapsed": true,
+                      "isPinned": true
+                    }
+                  ],
+                  "root": {
+                    "identityValues": null
+                  }
+                }
+              ]
+            }
+          },
+          "d6631282c55111eaa3c6": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "df96c91af9f5144d463a",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QL People Analytics"
+                        }
+                      },
+                      "Property": "NOME"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QL People Analytics"
+                        }
+                      },
+                      "Property": "NOME"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "ca70e7780dc310dda0c5": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "d478c48b1825b001be52",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QL People Analytics"
+                        }
+                      },
+                      "Property": "GESTOR_IMEDIATO_NOME"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QL People Analytics"
+                        }
+                      },
+                      "Property": "GESTOR_IMEDIATO_NOME"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "f827e49d0b5f35db578d": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "ce885cc76814951f5255": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "92ecd1be39f6787738f6": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "9b00d3d71c64e95528fd": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "474c345fed12e22a37cb": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "c99310194d4a6005bca4": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          }
+        },
+        "visualContainerGroups": {
+          "f7e02bc9c02c7d03b446": {
+            "isHidden": false,
+            "children": {
+              "40bcb988f56aaf42c039": {
+                "isHidden": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

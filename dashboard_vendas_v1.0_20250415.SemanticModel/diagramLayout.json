@@ -1,0 +1,112 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 20.571428026471821,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 529.85038659258,
+            "y": 0
+          },
+          "nodeIndex": "dCalendario",
+          "nodeLineageTag": "472c4584-815b-49d4-a134-6b579ca81236",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1689.9596963180506,
+            "y": 146.39162776459295
+          },
+          "nodeIndex": "Medidas (Medidas)",
+          "nodeLineageTag": "921d19e8-5823-4dc0-b4de-2859c7c08aff",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 528.28571428571445,
+            "y": 594.59339627572558
+          },
+          "nodeIndex": "Dim_Clientes",
+          "nodeLineageTag": "bbd2ce1e-e81c-470e-bc57-86b480507378",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852.28571428571445,
+            "y": 293.45054676226283
+          },
+          "nodeIndex": "Dim_Produto",
+          "nodeLineageTag": "c1237a98-6ebc-4e6f-9eda-d0791381188d",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 521.42857142857156,
+            "y": 295.71428571428572
+          },
+          "nodeIndex": "Fato_Vendas",
+          "nodeLineageTag": "ffad3fc3-36b4-43cb-a292-3fe0753a82c8",
+          "size": {
+            "height": 201.99999999999994,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1779.6739820323364,
+            "y": 357.29669813786279
+          },
+          "nodeIndex": "CotacaoDolar",
+          "nodeLineageTag": "591e76f7-1920-4933-b241-28d0b64352b4",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 194.28571428571428,
+            "y": 312.30768961940572
+          },
+          "nodeIndex": "Dim_Canal",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 70,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

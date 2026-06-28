@@ -1,0 +1,53 @@
+table Dim_Clientes
+	lineageTag: bbd2ce1e-e81c-470e-bc57-86b480507378
+
+	column SegmentoCliente
+		dataType: string
+		lineageTag: 0c5098ec-adb1-4488-9cd6-3107585fbd7d
+		summarizeBy: none
+		sourceColumn: SegmentoCliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomeCliente
+		dataType: string
+		lineageTag: 8506168e-8ef3-4ae1-bb53-bf3eadb0a9aa
+		summarizeBy: none
+		sourceColumn: NomeCliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column EstadoCliente
+		dataType: string
+		lineageTag: ee29d5de-da1e-48fb-974a-53ab3dbcb88c
+		summarizeBy: none
+		sourceColumn: EstadoCliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column CidadeCliente
+		dataType: string
+		lineageTag: 7bb85f51-b659-4d0f-98d1-57ea25f175fa
+		summarizeBy: none
+		sourceColumn: CidadeCliente
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Clientes = m
+		mode: import
+		queryGroup: Dimensões
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\karin\Downloads\vendas.csv"),[Delimiter=",", Columns=16, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"CanalVenda", type text}, {"CategoriaProduto", type text}, {"CidadeCliente", type text}, {"Ano", Int64.Type}, {"Trimestre", type text}, {"Mês", type text}, {"Dia", Int64.Type}, {"EstadoCliente", type text}, {"Soma de IdCliente", Int64.Type}, {"Soma de IdProduto", Int64.Type}, {"NomeCliente", type text}, {"NomeProduto", type text}, {"Soma de Quantidade", Int64.Type}, {"SegmentoCliente", type text}, {"SubcategoriaProduto", type text}, {"Soma de ValorUnitario", Int64.Type}}),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"Tipo Alterado",{"CanalVenda", "SegmentoCliente", "NomeCliente", "Soma de IdCliente", "EstadoCliente", "CidadeCliente"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Outras Colunas Removidas", {"NomeCliente"}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Duplicatas Removidas",{"CanalVenda", "Soma de IdCliente"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

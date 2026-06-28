@@ -1,0 +1,45 @@
+table Dim_Produto
+	lineageTag: c1237a98-6ebc-4e6f-9eda-d0791381188d
+
+	column NomeProduto
+		dataType: string
+		lineageTag: 6a932e4f-7f28-49cc-9a2e-86bc9479c11b
+		summarizeBy: none
+		sourceColumn: NomeProduto
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoriaProduto
+		dataType: string
+		lineageTag: 924a54a3-6e36-4921-8722-4711618445f0
+		summarizeBy: none
+		sourceColumn: CategoriaProduto
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubcategoriaProduto
+		dataType: string
+		lineageTag: a55548c5-9678-4c8f-81a1-d8a2268085f1
+		summarizeBy: none
+		sourceColumn: SubcategoriaProduto
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Produto = m
+		mode: import
+		queryGroup: Dimensões
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\karin\Downloads\vendas.csv"),[Delimiter=",", Columns=16, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"CanalVenda", type text}, {"CategoriaProduto", type text}, {"CidadeCliente", type text}, {"Ano", Int64.Type}, {"Trimestre", type text}, {"Mês", type text}, {"Dia", Int64.Type}, {"EstadoCliente", type text}, {"Soma de IdCliente", Int64.Type}, {"Soma de IdProduto", Int64.Type}, {"NomeCliente", type text}, {"NomeProduto", type text}, {"Soma de Quantidade", Int64.Type}, {"SegmentoCliente", type text}, {"SubcategoriaProduto", type text}, {"Soma de ValorUnitario", Int64.Type}}),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"Tipo Alterado",{"Soma de IdProduto", "NomeProduto", "CategoriaProduto", "SubcategoriaProduto"}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Outras Colunas Removidas",{"Soma de IdProduto"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Colunas Removidas", {"NomeProduto"})
+				in
+				    #"Duplicatas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

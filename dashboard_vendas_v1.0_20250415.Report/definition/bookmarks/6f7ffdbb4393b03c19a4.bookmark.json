@@ -1,0 +1,62 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Filtros Exibidos - Detalhamento",
+  "name": "6f7ffdbb4393b03c19a4",
+  "options": {
+    "targetVisualNames": [],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "ba2cec034073dbce7be5",
+    "sections": {
+      "ba2cec034073dbce7be5": {
+        "filters": {
+          "byName": {
+            "fff368974224c458817d": {
+              "name": "fff368974224c458817d",
+              "type": "RelativeDate",
+              "expression": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "QL People Analytics"
+                    }
+                  },
+                  "Property": "Data_Arquivo"
+                }
+              },
+              "howCreated": 1
+            }
+          }
+        },
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "08c0d54e46bffff1a344": {
+            "isHidden": false
+          },
+          "211f365e630579313409": {
+            "isHidden": false
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

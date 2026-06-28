@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "9d2fb63d799b9ab24446",
+  "position": {
+    "x": 14.971590909090908,
+    "y": 10,
+    "z": 2000,
+    "height": 56.672991777356117,
+    "width": 20.45454545454546,
+    "tabOrder": 1000
+  },
+  "visualGroup": {
+    "displayName": "Traços",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "fe9f818e8efbd94ac718"
+}
